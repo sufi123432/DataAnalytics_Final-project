@@ -1,0 +1,46 @@
+# HR Analytics Project (Employee Attrition, Salaries, Performance)
+
+## Contents
+- hr_raw.xlsx            (original synthetic dataset)
+- analysis.py            (python script to clean/process data)
+- hr_processed.xlsx      (cleaned dataset for analysis)
+- hr_processed.csv
+- agg_by_dept.csv
+- agg_by_role.csv
+- tableau_dashboard.twb  (Tableau workbook referencing hr_processed.csv)
+- README.md              (this file)
+
+## How to use
+1. Unzip the project folder.
+2. (Optional) Inspect `hr_raw.xlsx`.
+3. Run the analysis script:
+   ```
+   python analysis.py
+   ```
+   This will create `hr_processed.xlsx`, `hr_processed.csv`, and aggregation files.
+
+## Tableau Dashboard (quick steps)
+1. Install Tableau Desktop (or Tableau Public).
+2. Place `hr_processed.csv` in the same folder as `tableau_dashboard.twb`.
+3. Open `tableau_dashboard.twb` in Tableau Desktop.
+   - If Tableau prompts to locate the CSV, point it to `hr_processed.csv`.
+4. The workbook contains example sheets for:
+   - Attrition overview (by Department & Role)
+   - Salary distribution
+   - Performance vs Tenure scatter
+   - Filters for Department, JobRole, Gender, and Attrition
+
+## If you prefer to build the dashboard manually:
+- Connect to `hr_processed.csv` in Tableau.
+- Create calculated fields:
+  - AttritionFlag: `IF [Attrition] = 'Yes' THEN 1 ELSE 0 END`
+  - AnnualIncome: `[MonthlyIncome] * 12`
+- Common sheets:
+  - Bar chart: Attrition rate by Department (use ATTR(AttritionFlag) or SUM(AttritionFlag)/COUNT(...))
+  - Box plot: MonthlyIncome by JobRole
+  - Scatter: TenureMonths vs PerformanceRating (size by MonthlyIncome)
+  - KPI tiles: Total employees, Attrition rate, Average Tenure, Avg Monthly Income
+
+## Notes
+- The dataset is synthetic for demonstration and learning.
+- Feel free to extend the analysis (survival analysis, churn prediction models, cohort analysis).

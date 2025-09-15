@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook source-build="20231.21.1032.111" name="HR Analytics Sample">
+  <datasources>
+    <datasource caption="hr_processed" name="hr_processed" version="18">
+      <connection class="text" dbname="hr_processed.csv">
+        <relation name="hr_processed.csv" type="text" />
+      </connection>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="Attrition by Department" />
+    <worksheet name="Salary Distribution" />
+    <worksheet name="Performance vs Tenure" />
+  </worksheets>
+</workbook>
